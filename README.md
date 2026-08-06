@@ -20,6 +20,9 @@ go run . get sample.json user.name
 go run . get sample.json items.0.title
 go run . type sample.json items      # 输出 array
 go run . len sample.json items       # 输出 2
+go run . set sample.json user.age 20          # 改值并写回原文件
+go run . set sample.json user.age 20 -o out.json  # 写到另一个文件
+cat sample.json | go run . fmt -             # 从 stdin 读
 ```
 
 子命令：
@@ -31,6 +34,9 @@ go run . len sample.json items       # 输出 2
 | `get <文件> <路径>` | 按点路径取值，如 `user.name`、`items.0.id` |
 | `type <文件> <路径>` | 打印路径值的类型（object/array/number/string/bool/null） |
 | `len <文件> <路径>` | 打印数组/对象的长度 |
+| `set <文件> <路径> <JSON值> [-o 输出]` | 把某路径设为给定值并写回（`-o` 可指定输出文件，省略则覆盖原文件） |
+
+`fmt` 和 `check` 的文件参数传 `-` 时改从标准输入读，方便接管道；`fmt`/`set` 的 `-o` 指定输出文件。
 
 实现上几个点：
 
